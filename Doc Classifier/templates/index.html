@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document Classification & Key Field Extraction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      border: 1px solid #333;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 900px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .upload-box form,
+    .reset-box form {
+      display: inline-block;
+    }
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 6px 8px;
+      font-size: 14px;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Document Classification &amp; Key Field Extraction</h2>
+
+  <div class="top-actions">
+    <!-- Upload form -->
+    <div class="upload-box">
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="files" multiple>
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+
+    <!-- ✅ New: Reset all data button -->
+    <div class="reset-box">
+      <form method="post" action="{{ url_for('reset') }}">
+        <button type="submit" onclick="return confirm('Are you sure you want to clear all data?');">
+          Reset All Data
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <h3>Response</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>sno</th>
+        <th>name_of_document</th>
+        <th>type_of_document</th>
+        <th>key_fields</th>
+        <th>datetime</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row.filename }}</td>
+        <td>{{ row.doc_type }}</td>
+        <td>{{ row.key_fields }}</td>
+        <td>{{ row.created_at }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="5" style="text-align:center;">No documents yet</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
